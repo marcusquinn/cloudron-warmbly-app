@@ -110,3 +110,8 @@
 * Update Warmbly to 0.9.9 at upstream commit 3a31db7, with release image digests pinned from upstream's images.json.
 * Automatic and manual warmup volume, replacing the fixed 5/day cap on campaign mailboxes (upstream 0.9.9).
 * Retain the Cloudron first-owner sign-in patch and the pinned Cloudron 6.0.1 base.
+
+[0.1.18]
+* Update Warmbly to 0.9.12 at upstream commit 4bd75a2, with release image digests pinned from upstream's images.json.
+* Confirm DKIM from verified signatures on delivered warmup mail when DNS selector probing finds no key (upstream 0.9.12).
+* Retain the Cloudron first-owner sign-in patch and the pinned Cloudron 6.0.1 base.
