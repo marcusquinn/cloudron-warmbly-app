@@ -15,17 +15,17 @@
 # release links its Erlang runtime against musl. No BuildKit-only syntax, so
 # Cloudron's on-server build works.
 
-ARG WARMBLY_VERSION=v0.9.9
-ARG WARMBLY_COMMIT=3a31db764e296787517252da6e11dd22d5819e1c
+ARG WARMBLY_VERSION=v0.9.12
+ARG WARMBLY_COMMIT=4bd75a25ec6321da0182d07a59de2507529fe47b
 
-# ── upstream release images (v0.9.9, multi-arch index digests) ──────────────
-FROM ghcr.io/warmbly/warmbly/backend:v0.9.9@sha256:f73da431a6b9678a50f23f28224cdf0d4e09490a8782d4e71c6d1aef630ec943 AS backend
-FROM ghcr.io/warmbly/warmbly/consumer:v0.9.9@sha256:ddb32ffa64ce0eb698ed7cbb2139e165dd6398fc0ed79d9ae7c42c7372a4865f AS consumer
-FROM ghcr.io/warmbly/warmbly/worker:v0.9.9@sha256:5013327fcfce20d526934327940581bcdc58b59444a71939c4ffa0d42b17dca3 AS worker
-FROM ghcr.io/warmbly/warmbly/forms:v0.9.9@sha256:493b6a355c7a05a7131317537514fa3f515bb4635bc4c597e1ab2b8589b1f0ff AS forms
-FROM ghcr.io/warmbly/warmbly/tracking:v0.9.9@sha256:37e75596b3b0552dc5b5971127245de260a79402fe487acc5aff548b44ea5b99 AS tracking
-FROM ghcr.io/warmbly/warmbly/web:v0.9.9@sha256:9844f75385079dcbebd697cea9ddb44c5611ac891dda1c926f8af62bef647076 AS web
-FROM ghcr.io/warmbly/warmbly/admin:v0.9.9@sha256:beb34257dd6d2ed5d5c258aafa4d6fa38947482c4561536e4b264230fa0d621b AS admin
+# ── upstream release images (v0.9.12, multi-arch index digests) ─────────────
+FROM ghcr.io/warmbly/warmbly/backend:v0.9.12@sha256:62641e120f6b819c0d1319a40e08b9ea0016c15c1703da31d1e712039a5d402a AS backend
+FROM ghcr.io/warmbly/warmbly/consumer:v0.9.12@sha256:b9c85256406c8970e3611edeab3c8855219f067493837d5eff6aaee64501de44 AS consumer
+FROM ghcr.io/warmbly/warmbly/worker:v0.9.12@sha256:fd8774eec01dcc40c6b3694cbb460a0ee986339104a4f1070164cac3877d7b2d AS worker
+FROM ghcr.io/warmbly/warmbly/forms:v0.9.12@sha256:2ed6869bd583a67cdcb58f142d721f8a208c5c8821a6cfaf71527992485b1bfc AS forms
+FROM ghcr.io/warmbly/warmbly/tracking:v0.9.12@sha256:14dd6c4165bdf237bf78141a0b1da4c7df0d4bc07ac40941f04f6ae0e8126e30 AS tracking
+FROM ghcr.io/warmbly/warmbly/web:v0.9.12@sha256:f3122c24042eb4919de31518fbd90a051511447aa5166370e2ef7365915a42cd AS web
+FROM ghcr.io/warmbly/warmbly/admin:v0.9.12@sha256:aa65906313708d358006b6bbf9bd66b16fd0638f7c97da9e4b7a27eac25db7a6 AS admin
 # Same NATS series as upstream's compose file.
 FROM nats:2.10-alpine@sha256:b83efabe3e7def1e0a4a31ec6e078999bb17c80363f881df35edc70fcb6bb927 AS nats
 
