@@ -15,17 +15,17 @@
 # release links its Erlang runtime against musl. No BuildKit-only syntax, so
 # Cloudron's on-server build works.
 
-ARG WARMBLY_VERSION=v0.9.25
-ARG WARMBLY_COMMIT=3f00e4dae227ca16316880c6f7306f7f770c3c49
+ARG WARMBLY_VERSION=v0.9.26
+ARG WARMBLY_COMMIT=af1ae64760a4a6f67735ddc0405b926ea8149184
 
-# ── upstream release images (v0.9.25, multi-arch index digests) ──────────────
-FROM ghcr.io/warmbly/warmbly/backend:v0.9.25@sha256:eac2056d3e5bf6efee09ee5db0e2fed53bb6d800258d3f3c072e74f922099e75 AS backend
-FROM ghcr.io/warmbly/warmbly/consumer:v0.9.25@sha256:97ee457513799e4c0b86c1e53cdfda4e18ee4c966fc5690b642bee52ea5f578d AS consumer
-FROM ghcr.io/warmbly/warmbly/worker:v0.9.25@sha256:14d9f5682e8260b6700ac6ba2e2f1e1d3078b1ae3e3baea759df755181915954 AS worker
-FROM ghcr.io/warmbly/warmbly/forms:v0.9.25@sha256:d1d89e7b3e1361acb0f4aef79e285ff54c42b9c4122ff1cc65844196e6a37f30 AS forms
-FROM ghcr.io/warmbly/warmbly/tracking:v0.9.25@sha256:8e46cf273fe0ad577cafb332c28029a9aba05e1f4ccb918131b23050cbc72594 AS tracking
-FROM ghcr.io/warmbly/warmbly/web:v0.9.25@sha256:54877e9de23963fd272801d054c6a281407198d263da4552b57697c7cf60fafc AS web
-FROM ghcr.io/warmbly/warmbly/admin:v0.9.25@sha256:d1fe1c7409a606ada0f09b95ff6e62d53cc701ce0b09a5f028d34dc2b0257ac1 AS admin
+# ── upstream release images (v0.9.26, multi-arch index digests) ──────────────
+FROM ghcr.io/warmbly/warmbly/backend:v0.9.26@sha256:4ae3145ad3b27ab9abf49c6292e61deeeb31b8bf5c807597ff952338a1711e81 AS backend
+FROM ghcr.io/warmbly/warmbly/consumer:v0.9.26@sha256:1ec87e3cc37b6616b0975ae12d88fbbe68b70d49bc88757b56a08e88167e2353 AS consumer
+FROM ghcr.io/warmbly/warmbly/worker:v0.9.26@sha256:ab372cd9986376c7406d190a563317d52704da0d41be8aac88209a5a149e0f92 AS worker
+FROM ghcr.io/warmbly/warmbly/forms:v0.9.26@sha256:38036199590ae49d90a21d14c495ccf1d753f48aa7919f4d77cfcbf261bb2a5b AS forms
+FROM ghcr.io/warmbly/warmbly/tracking:v0.9.26@sha256:fb84fe538f6a709beba58b158329496b6f318289afc08c4c9b56f588834964fa AS tracking
+FROM ghcr.io/warmbly/warmbly/web:v0.9.26@sha256:642e4595258fb4452a527c6194f1cd0cc9a764f5cd025629b279aab1ace98c4c AS web
+FROM ghcr.io/warmbly/warmbly/admin:v0.9.26@sha256:48142140aee751b410aed6876ba07651e0d2e43ba0b4572931ad8136562823e5 AS admin
 # Same NATS series as upstream's compose file.
 FROM nats:2.10-alpine@sha256:b83efabe3e7def1e0a4a31ec6e078999bb17c80363f881df35edc70fcb6bb927 AS nats
 
@@ -55,7 +55,7 @@ RUN mix local.hex --force && mix local.rebar --force \
 # ── backend: the API rebuilt from the same release commit with the package
 # patches applied (patches/0001: the first Cloudron OIDC sign-in on an empty
 # instance becomes its owner). Same flags as upstream's backend image.
-FROM golang:1.26-alpine@sha256:a2012b4a1d1f9f7e9f44e0d39b805a901e856b1dd80b4e6ee4338db547050308 AS backend-patched
+FROM golang:1.26-alpine@sha256:4ae3145ad3b27ab9abf49c6292e61deeeb31b8bf5c807597ff952338a1711e81 AS backend-patched
 ARG WARMBLY_VERSION
 ARG WARMBLY_COMMIT
 RUN apk add --no-cache ca-certificates git

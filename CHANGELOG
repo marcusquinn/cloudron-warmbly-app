@@ -118,3 +118,6 @@
 
 [0.1.19]
 * Update Warmbly to 0.9.25 at upstream commit 3f00e4d, with release image digests pinned from upstream's images.json.
+
+[0.1.20]
+* Update Warmbly to 0.9.26 at upstream commit af1ae64, with release image digests pinned from upstream's images.json.
