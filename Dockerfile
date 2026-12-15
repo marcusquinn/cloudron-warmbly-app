@@ -55,7 +55,7 @@ RUN mix local.hex --force && mix local.rebar --force \
 # ── backend: the API rebuilt from the same release commit with the package
 # patches applied (patches/0001: the first Cloudron OIDC sign-in on an empty
 # instance becomes its owner). Same flags as upstream's backend image.
-FROM golang:1.26-alpine@sha256:4ae3145ad3b27ab9abf49c6292e61deeeb31b8bf5c807597ff952338a1711e81 AS backend-patched
+FROM golang:1.26-alpine@sha256:a2012b4a1d1f9f7e9f44e0d39b805a901e856b1dd80b4e6ee4338db547050308 AS backend-patched
 ARG WARMBLY_VERSION
 ARG WARMBLY_COMMIT
 RUN apk add --no-cache ca-certificates git
