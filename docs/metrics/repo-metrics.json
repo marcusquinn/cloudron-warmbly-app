@@ -1,7 +1,7 @@
 {
   "schema": "aidevops.repo-metrics.v1",
   "schema_version": 1,
-  "generated_at": "2026-12-14T20:45:39Z",
+  "generated_at": "2026-12-17T06:21:32Z",
   "tool": {
     "name": "aidevops repo-metrics",
     "version": "1.0.0"
@@ -12,8 +12,8 @@
   },
   "summary": {
     "source_files": 16,
-    "code": 2909,
-    "comments": 149,
+    "code": 3000,
+    "comments": 152,
     "blanks": 172,
     "languages": 7,
     "dependencies": 0
@@ -22,10 +22,10 @@
     {
       "name": "JSON",
       "files": 2,
-      "code": 1886,
+      "code": 1976,
       "comments": 0,
       "blanks": 0,
-      "percentage": 64.83,
+      "percentage": 65.87,
       "color": "#292929"
     },
     {
@@ -34,7 +34,7 @@
       "code": 439,
       "comments": 0,
       "blanks": 108,
-      "percentage": 15.09,
+      "percentage": 14.63,
       "color": "#083fa1"
     },
     {
@@ -43,7 +43,7 @@
       "code": 245,
       "comments": 55,
       "blanks": 29,
-      "percentage": 8.42,
+      "percentage": 8.17,
       "color": "#89e051"
     },
     {
@@ -52,16 +52,16 @@
       "code": 113,
       "comments": 4,
       "blanks": 0,
-      "percentage": 3.88,
+      "percentage": 3.77,
       "color": "#e34c26"
     },
     {
       "name": "Dockerfile",
       "files": 1,
-      "code": 82,
-      "comments": 30,
+      "code": 83,
+      "comments": 33,
       "blanks": 11,
-      "percentage": 2.82,
+      "percentage": 2.77,
       "color": "#384d54"
     },
     {
@@ -70,7 +70,7 @@
       "code": 76,
       "comments": 13,
       "blanks": 13,
-      "percentage": 2.61,
+      "percentage": 2.53,
       "color": "#f1e05a"
     },
     {
@@ -79,7 +79,7 @@
       "code": 68,
       "comments": 47,
       "blanks": 11,
-      "percentage": 2.34,
+      "percentage": 2.27,
       "color": "#cb171e"
     }
   ],
