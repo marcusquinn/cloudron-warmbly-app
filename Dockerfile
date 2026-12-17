@@ -81,7 +81,11 @@ LABEL org.opencontainers.image.source="https://github.com/marcusquinn/cloudron-w
 # musl: the tracking binary is upstream's musl build and needs only its loader.
 # postgresql-client: `warmblyctl backup` and `restore` shell out to pg_dump/psql.
 # libncurses6, libsctp1: the Erlang runtime in the realtime release.
-RUN apt-get update \
+# The pinned base ships an apt source for packages.redis.io whose InRelease is now
+# signed with a key the image lacks (NO_PUBKEY 1DAFBC586C45B649). Redis comes from
+# the Cloudron addon, so drop that source rather than trusting it unsigned.
+RUN rm -f /etc/apt/sources.list.d/redis.list \
+    && apt-get update \
     && apt-get install -y --no-install-recommends libncurses6 libsctp1 musl nginx openssl postgresql-client supervisor \
     && rm -rf /var/lib/apt/lists/* /etc/nginx/sites-enabled/default
 
