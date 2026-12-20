@@ -130,3 +130,6 @@
 
 [0.1.23]
 * Update Warmbly to 0.9.34 at upstream commit 26f5d74, with release image digests pinned from upstream's images.json.
+
+[0.1.24]
+* Update the Cloudron base image to 6.0.2, SHA-pinned; no change to Warmbly (0.9.34).
