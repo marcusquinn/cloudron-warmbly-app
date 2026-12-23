@@ -48,9 +48,9 @@ diff --git a/internal/api/handler/auth_config.go b/internal/api/handler/auth_con
  
  	c.JSON(http.StatusOK, DeploymentAuthConfig{
  		Captcha:           config.CaptchaProvider() != "none",
-@@ -148,7 +156,8 @@ func (h *Handler) AuthConfig(c *gin.Context) {
- 		SelfHosted:        config.SelfHosted(),
- 		GmailOAuthConnect: config.GoogleOAuthConnect(),
+@@ -151,7 +159,8 @@ func (h *Handler) AuthConfig(c *gin.Context) {
+ 		// A native start stores no origin, so its callback resolves only through the primary dashboard origin.
+ 		NativeOAuthReturn: config.PrimaryDashboardOrigin() != "",
  		BillingEnabled:    config.BillingProvider() != "none",
 -		SetupRequired:     h.BootstrapService != nil && h.BootstrapService.Required(c.Request.Context()),
 +		SetupRequired:     setupRequired && !firstOwner,

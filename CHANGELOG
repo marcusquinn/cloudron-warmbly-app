@@ -136,3 +136,8 @@
 
 [0.1.25]
 * Update Warmbly to 0.9.36 at upstream commit 549d53b, with release image digests pinned from upstream's images.json.
+
+[0.1.26]
+* Update Warmbly to 0.9.37 at upstream commit f344388, with release image digests pinned from upstream's images.json.
+* Refresh the Cloudron first-owner OIDC patch context for upstream's auth_config.go update.
+* Update the Cloudron base image to 6.0.2, SHA-pinned.

@@ -15,22 +15,22 @@
 # release links its Erlang runtime against musl. No BuildKit-only syntax, so
 # Cloudron's on-server build works.
 
-ARG WARMBLY_VERSION=v0.9.36
-ARG WARMBLY_COMMIT=549d53b85f3a9e88c33cc50fb29b151e0fc6f666
+ARG WARMBLY_VERSION=v0.9.37
+ARG WARMBLY_COMMIT=f3443883064ead5ddc768620670ac8c2313f7561
 
-# ── upstream release images (v0.9.36, multi-arch index digests) ──────────────
-FROM ghcr.io/warmbly/warmbly/backend:v0.9.36@sha256:339cd5eb63428903e1e38f9a7552ef973d4f4d00c5d89446665b60235b0c0396 AS backend
-FROM ghcr.io/warmbly/warmbly/consumer:v0.9.36@sha256:58488c22c9e1b2792f03e7784c7f99ef9c87c26d94b70d04ad01b48ea4711f08 AS consumer
-FROM ghcr.io/warmbly/warmbly/worker:v0.9.36@sha256:2401a62effbe96a105bdba9804710e2449e237206284bd7bf52158ff9c86ec9a AS worker
-FROM ghcr.io/warmbly/warmbly/forms:v0.9.36@sha256:f87eab7bc1cb599d6b591cec477ff331f3e44b0b5c2c3ce687f90c3778a6092c AS forms
-FROM ghcr.io/warmbly/warmbly/tracking:v0.9.36@sha256:94c63ad0820745f9c70d80e93a7eb42f4c7687232dcc2ebccbd08ef80dcbf935 AS tracking
-FROM ghcr.io/warmbly/warmbly/web:v0.9.36@sha256:cf77b313bda7aa29b4690444680fcaed08826500a2cd5cd9f601c683f5ee4af3 AS web
-FROM ghcr.io/warmbly/warmbly/admin:v0.9.36@sha256:56552db329134cd295256e35b0be0aabc631183e6eaa8439f4091a87fc21e5d6 AS admin
+# ── upstream release images (v0.9.37, multi-arch index digests) ──────────────
+FROM ghcr.io/warmbly/warmbly/backend:v0.9.37@sha256:e511ddc3cd8fb4b5c805ec4f98b3fab65bf6e6a7f2fe475ef6a4444d8b10e3b7 AS backend
+FROM ghcr.io/warmbly/warmbly/consumer:v0.9.37@sha256:5d520a0c498a16ccfb4ecdd363ceb53896d642d731d1284bdf86990d62f922bd AS consumer
+FROM ghcr.io/warmbly/warmbly/worker:v0.9.37@sha256:cab6d1b4a550301755e8d8d141ef346f49b3a8e866b02959c0e7ff6fba6091bb AS worker
+FROM ghcr.io/warmbly/warmbly/forms:v0.9.37@sha256:387d4f0b82ce9dc92e3aada5fc67cc8da3dd75454cbcd84723881db19e88658e AS forms
+FROM ghcr.io/warmbly/warmbly/tracking:v0.9.37@sha256:6150c342f44991049204335f98ea058fdc51d6274425b818ec8575a110c5b3a6 AS tracking
+FROM ghcr.io/warmbly/warmbly/web:v0.9.37@sha256:df760706149a144002037260fc204b2337e02f337f0909e0d922d9c16d326b8f AS web
+FROM ghcr.io/warmbly/warmbly/admin:v0.9.37@sha256:6924588532c0466eda3ef74f481a28d2c19c76267793b4a1c1fea21cef738a3a AS admin
 # Same NATS series as upstream's compose file.
 FROM nats:2.10-alpine@sha256:b83efabe3e7def1e0a4a31ec6e078999bb17c80363f881df35edc70fcb6bb927 AS nats
 
 # ── realtime: the Phoenix gateway as a self-contained release (ERTS included) ─
-# Built on the same Ubuntu release as cloudron/base:6.0.1 (26.04 "resolute"), so
+# Built on the same Ubuntu release as cloudron/base:6.0.2 (26.04 "resolute"), so
 # the crypto NIF links against the runtime's own libssl.
 FROM hexpm/elixir:1.20.4-erlang-29.1.1-ubuntu-resolute-20260927@sha256:27891ab37c7677f921899bc2b9e8e2e47ac0cae17cae28bd5979839ba6b0a479 AS realtime
 ARG WARMBLY_COMMIT
@@ -73,7 +73,7 @@ RUN git apply --verbose /patches/*.patch \
         -o /out/backend ./cmd/backend
 
 # ── runtime ─────────────────────────────────────────────────────────────────
-FROM cloudron/base:6.0.1@sha256:7b1e729960c3ca312d26e886917ba89483241bba0219ff292858e10d9d5768ee
+FROM cloudron/base:6.0.2@sha256:3b2c72e405f6e04abd52d22fc285e08710df9e6bdaef3c1850b0c27f00d5bc7b
 ARG WARMBLY_VERSION
 ARG WARMBLY_COMMIT
 LABEL org.opencontainers.image.source="https://github.com/marcusquinn/cloudron-warmbly-app"
