@@ -3,14 +3,18 @@
 //
 // Cloudron package addition to the Warmbly dashboard's sign-in screen.
 //
-// Upstream only offers the OIDC button after an email address has been
-// entered, although the address is never used: the Cloudron account decides
-// who signs in. This adds "Continue with <provider>" to the first screen and,
-// on an instance nobody has claimed yet, says the first sign-in becomes the
-// owner. It starts the sign-in exactly as the dashboard does (POST
-// /v1/auth/oidc/begin, keep the binding in sessionStorage, go to the provider),
-// so the rest of the flow is upstream's own. If the upstream markup changes and
-// the email form is not found, it does nothing and the upstream flow remains.
+// On Warmbly v0.9.40+, the initial sign-in screen lists provider choices and
+// already renders the native "Continue with <provider>" OIDC button. When that
+// native button is present and the instance has not been claimed yet
+// (`cloudron_first_owner`), this appends the first-owner notice without
+// duplicating the button.
+//
+// On older Warmbly builds (or the email form step) where only the email input
+// form is shown, this adds "Continue with <provider>" and the Cloudron/first-
+// owner notice using the same flow as the dashboard (POST /v1/auth/oidc/begin,
+// keep the binding in sessionStorage, go to the provider). If upstream markup
+// changes and neither target is found, it does nothing and the upstream flow
+// remains.
 (function () {
 	"use strict";
 
@@ -26,9 +30,40 @@
 		return /^\/auth\/(login|register)\/?$/.test(window.location.pathname);
 	}
 
+	function normalizeText(text) {
+		return String(text || "").replace(/\s+/g, " ").trim();
+	}
+
+	function matchesButtonText(button, expected) {
+		var spans = button.querySelectorAll("span");
+		for (var i = 0; i < spans.length; i++) {
+			if (normalizeText(spans[i].textContent) === expected) return true;
+		}
+		return normalizeText(button.textContent) === expected;
+	}
+
+	function nativeOidcButton(label) {
+		var upstreamLabel = (config.provider_labels && config.provider_labels.oidc) || "single sign-on";
+		var expected = ["Continue with " + upstreamLabel];
+		if (label !== upstreamLabel) expected.push("Continue with " + label);
+		var buttons = document.querySelectorAll('button[type="button"]');
+		for (var i = 0; i < buttons.length; i++) {
+			var button = buttons[i];
+			if (button.closest("[" + MARK + "]")) continue;
+			for (var j = 0; j < expected.length; j++) {
+				if (matchesButtonText(button, expected[j])) return button;
+			}
+		}
+		return null;
+	}
+
 	function emailForm() {
 		var input = document.querySelector('form input[type="email"][autocomplete~="webauthn"]');
 		return input ? input.closest("form") : null;
+	}
+
+	function firstOwnerText(label) {
+		return "New instance: the first person to sign in with " + label + " becomes its owner and admin. No email or password needed.";
 	}
 
 	function begin(button, hint) {
@@ -49,12 +84,33 @@
 			});
 	}
 
+	function renderProviderNotice(oidcButton, label) {
+		if (!config.cloudron_first_owner) return;
+		var list = oidcButton.parentNode;
+		if (!list || !list.parentNode) return;
+		if (list.parentNode.querySelector("[" + MARK + "]")) return;
+
+		var notice = document.createElement("p");
+		notice.setAttribute(MARK, "notice");
+		notice.setAttribute("role", "status");
+		notice.className = "mt-3 text-[13.5px] leading-5 text-slate-500";
+		notice.textContent = firstOwnerText(label);
+		list.parentNode.insertBefore(notice, list.nextSibling);
+	}
+
 	function render() {
 		if (!config || !onLoginRoute()) return;
-		var form = emailForm();
-		if (!form || form.parentNode.querySelector("[" + MARK + "]")) return;
 
 		var label = (config.provider_labels && config.provider_labels.oidc) || "Cloudron";
+		var oidcButton = nativeOidcButton(label);
+		if (oidcButton) {
+			renderProviderNotice(oidcButton, label);
+			return;
+		}
+
+		var form = emailForm();
+		if (!form || !form.parentNode || form.parentNode.querySelector("[" + MARK + "]")) return;
+
 		var block = document.createElement("div");
 		block.setAttribute(MARK, "");
 		block.className = "space-y-3";
@@ -79,7 +135,7 @@
 		var hint = document.createElement("p");
 		hint.className = "text-center text-[12.5px] text-slate-500";
 		hint.textContent = config.cloudron_first_owner
-			? "New instance: the first person to sign in with " + label + " becomes its owner and admin. No email or password needed."
+			? firstOwnerText(label)
 			: "Use your " + label + " account. No email or password needed.";
 
 		button.addEventListener("click", function () { begin(button, hint); });
